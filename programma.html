@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INBODIMENT// Summer Celebration 2026 – Programma</title>
+<style>
+  body { margin: 0; background: #0e0b08; }
+</style>
+</head>
+<body>
+
+<inbodiment-programma></inbodiment-programma>
+
+<script type="module">
+import {LitElement, html, css, nothing} from 'https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js';
+
+/* ── Data ──────────────────────────────────────────────────── */
+const CAT_LABEL = {
+  dance:     'Actief · Beweging · Dans',
+  transform: 'Transformerend · Innerlijk werk',
+  relax:     'Ontspannen · Verbinden · Ontvangen',
+  tantra:    'Tantra',
+  creative:  'Creatief',
+  special:   '',
+};
+const CAT_COLOR = {
+  dance:     'var(--dance)',
+  transform: 'var(--transform)',
+  relax:     'var(--relax)',
+  tantra:    'var(--tantra)',
+  creative:  'var(--creative)',
+  special:   'var(--orange)',
+};
+
+const DATA = {
+  'pulse': {
+    title: 'PULSE Movement – Shapeshifting: Coming Home',
+    facilitator: "Caroline S'Jegers",
+    photo: 'CAROLINE SJEGERS.png',
+    time: 'Woensdag 20:00 – 22:30', location: 'Ceremonietent', category: 'dance',
+    bio: "Caroline S'Jegers is Europa's eerste vrouwelijke Ecstatic Dance DJ en medeoprichter van Heart of the Dance. Ze begeleidde tienduizenden dansers wereldwijd en staat bekend om het verweven van muziek, poëzie en aanwezigheid tot diepe, gedragen dansreizen. Ze is de oprichter van Pulse – een online membership voor belichaming en bezield leven – en host van de Weaving Circles Podcast.",
+    workshop: "We komen samen op de eerste avond om aan te komen, te landen en elkaar te ontmoeten. Dit is de opening van INBODIMENT en een ingang in Pulse. Pulse Movement is een belichaamde, ceremoniële dansvorm die door de 8 stages van REMEMBER gaat. Via een blend van ecstatic, organic en authentic dance zakken we dieper in het lichaam en in verbinding met elkaar. We bewegen rond shapeshifting: het vermogen om goud te maken van stof, vreugde te vinden in wat ook pijn draagt."
+  },
+  'vinyasa-do': {
+    title: 'Vinyasa Yoga Flow', facilitator: 'Ietje van der Schot', photo: 'IETJE ZOMER 26.png',
+    time: 'Donderdag 7:30 – 8:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Ietje van der Schot is werkzaam als psychomotorisch therapeut. Ze werkt dagelijks met cliënten die worstelen met hun mentale gezondheid. Het lichaam en beweging staan centraal in haar therapie en ook bij yoga vindt ze het mooi om verdiepend te werken met het lijf.',
+    workshop: "De yogalessen zijn een fijne rustige start van de dag. Vinyasa yoga is een dynamische stijl waar beweging en ademhaling met elkaar verbonden zijn. De houdingen vloeien in een 'flow' in elkaar over. Vinyasa helpt bij het opbouwen van kracht, flexibiliteit en focus. Een frisse start van de dag!"
+  },
+  'dans-beweging': {
+    title: 'Dans- en bewegingsreis', facilitator: 'Hanne Van Bosstraeten', photo: 'hanne van bosstraeten.png',
+    time: 'Donderdag 7:30 – 8:30', location: 'Houtschuur', category: 'dance',
+    bio: 'Hanne Van Bosstraeten is Ecstatic Dance facilitator en dans- en natuurcoach. Vanuit haar enthousiasme over de kracht van dans als tool voor persoonlijke ontwikkeling inspireert ze anderen tot dans en bewegingen die voedend zijn voor lijf en ziel.',
+    workshop: 'Met je ogen nog halfdicht en een slaperig lijf snoezel je jezelf door de heerlijke ochtendstilte naar deze begeleide dans- en bewegingsreis. Hier, tussen dansen en voelen, mogen je zintuigen en je lichaam heerlijk ontwaken. Fluisterende aanrakingen en dromerige bewegingen maken langzaamaan plaats voor een borrelende, uitbundige dansenergie.'
+  },
+  'intouch': {
+    title: 'In Touch Dance', facilitator: 'Maya', photo: null,
+    time: 'Donderdag 10:00 – 12:30', location: 'Ceremonietent', category: 'dance',
+    bio: '', workshop: 'Een belichaamde danservaring die je uitnodigt om contact te maken met jezelf en met anderen via beweging en aanwezigheid.'
+  },
+  'crazywisdom': {
+    title: '"Crazy Wisdom" Meditatie', facilitator: 'Stijn Smeets', photo: 'STIJN SMEETS ZOMER 26.png',
+    time: 'Donderdag 10:00 – 12:30', location: 'Bomencirkel', category: 'transform',
+    bio: 'Stijn heeft zijn leven volledig gewijd aan doorbreken van de illusies van de geest, zodat het mogelijk wordt lief te hebben zonder voorwaarden en te sterven zonder angst. Vanuit een diepe liefde voor zijn lineages (Gnostisch Christendom, Tantrische Shaivisme, Indo-Tibetaans Boeddhisme) deelt hij zijn manier van mens-zijn.',
+    workshop: '"Steeds dieper en dieper naar binnen gaan, zonder een referentiepunt van spiritualiteit, een redder, goed of kwaad – tot we de grond bereiken van conceptuele hopeloosheid." In deze workshop disciplineer je je geest door middel van concentratie meditatie en krijg je inzicht in de essentie van je bewustzijn door speciale inzicht-meditatie. Technieken komen uit het Indo-Tibetaans Boeddhisme en Tantrisch Shaivisme.'
+  },
+  'ademreis-do': {
+    title: 'Ademreis', facilitator: 'Binnenkort bekend', photo: null,
+    time: 'Donderdag 10:00 – 12:30', location: 'Oostschuur', category: 'transform',
+    bio: '', workshop: 'Een begeleide ademreis die je uitnodigt om dieper in je lichaam te zakken en jezelf te ontmoeten via verbonden ademhaling.'
+  },
+  'authentic': {
+    title: 'Authentic & Embodied Relating', facilitator: 'Sam Schallenbergh', photo: 'SAM SCHALLENBERGH ZOMER 26.png',
+    time: 'Donderdag 10:00 – 12:30', location: 'Tuinzaal', category: 'relax',
+    bio: 'Sam Schallenbergh faciliteert al meer dan tien jaar workshops rond Authentic Relating, embodiment en verbindende communicatie. In zijn werk brengt hij speelsheid, lichaamsbewustzijn en echte menselijke ontmoeting samen in een warme en veilige bedding.',
+    workshop: 'Via beweging, eenvoudige oefeningen en echte ontmoeting nodigt Sam je uit om te landen in je lichaam en in het huidige moment. We vertragen, voelen en oefenen met contact maken vanuit echtheid in plaats van vanuit sociale rollen of verwachtingen. Hoe voelt het om echt gezien te worden? Wat gebeurt er wanneer je aanwezig blijft bij wat je voelt?'
+  },
+  'echt': {
+    title: 'ECHT', facilitator: 'Chris & Olaf', photo: 'CHRIS EN OLAF.png',
+    time: 'Donderdag 10:00 – 12:30', location: 'Houtschuur', category: 'tantra',
+    bio: 'Chris Van der Weide en Olaf Henselmans. Chris behaalde haar diploma in de dans & theater kunsten en ontdekte het pad van tantra. Haar werk kenmerkt zich door westerse psychologische invloeden en lichaamswerk. Samen begeleidden ze al vele deelnemers in tantra- en verbindingswerk.',
+    workshop: 'ECHT | Hoe is het om jezelf werkelijk \'bloot\' te geven in verbinding? Hoe zou het zijn om het contact met de ander te gebruiken om nog eerlijker te worden naar jezelf? Tijdens deze workshop onderzoeken we de kracht van jezelf onthullen in relatie tot anderen. We verkennen belichaamd de wijsheid van de uitspraak: "The truth will set you free".'
+  },
+  'innerstroom': {
+    title: 'Innerstroom van jouw verlangen', facilitator: 'Veerle Vanhooren', photo: 'VEERLE VANHOOREN.png',
+    time: 'Donderdag 10:00 – 12:30', location: 'Cirkeltent', category: 'transform',
+    bio: 'Veerle Vanhooren is coach met een therapeutische en lichaamsgerichte insteek en al vele jaren begeleider van groepen. Vanuit haar praktijk Innerstroom creëert ze ruimtes waarin mensen kunnen vertragen, voelen en opnieuw verbinding maken met zichzelf en anderen.',
+    workshop: 'Onder veel van onze patronen en aanpassingen leven twee innerlijke bewegingen zij aan zij: het gekwetste innerlijke kind dat nog zorg en erkenning verlangt, en het oorspronkelijke kind verbonden met levendigheid en verlangen. Via beweging, verstilling, innerlijk kindwerk en systemische oefeningen maak je contact met wat zich ooit moest aanpassen – én met wat daaronder nog steeds leeft.'
+  },
+  'openpodium': {
+    title: 'Open Podium', facilitator: 'Inge Stok', photo: 'INGE STOK ZOMER 26.png',
+    time: 'Dagelijks 14:00 – 15:00', location: 'Space / Bar', category: 'special',
+    bio: 'Inge Stok is zangcoach en koordirigent uit Nijmegen. Hen is gefascineerd door de verbinding tussen stem, lichaam en adem. Inge is gespecialiseerd in inclusieve zanglessen in een veilige omgeving.',
+    workshop: 'Welkom bij de Open Stage van Inbodiment! Nestel lekker in de kussens en dekens en open je oren, ogen en hart voor de verhalen van andere deelnemers. Alles is hier welkom: muziek, zang, poëzie, spoken word, interpretatieve dans, bellenblaaskunst... Heb je een eigen verzonnen liedje? Fantastisch! Een goede mop, een anekdote? Geweldig! Welkom om te delen, welkom om te luisteren.'
+  },
+  'bevrijd-stem': {
+    title: 'De Bevrijde Stem', facilitator: 'Jessy & Seba', photo: 'JESSIE DRIESSENS.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Ceremonietent', category: 'dance',
+    bio: 'Jessy Driessens is de bezielster van JesDansTheater en Het Bewegende Pad. Als bewegingsdocente en klank-alchemist weeft zij kunst en heling organisch aaneen. Seba Thomé is een veelzijdig muzikant die de diepe klanken van de contrabas combineert met elektronica en loops.',
+    workshop: "Welkom bij 'De Bevrijde Stem', een uitnodiging om de brug tussen je binnen- en buitenwereld te herstellen. In deze workshop laten we de regels van het verstand los en maken we ruimte voor jouw authentieke geluid. Terwijl Jessy je begeleidt in het belichamen van je expressie, weeft Seba een bedding van improvisatie op zijn contrabas. Het is geen zangles, maar een ontdekkingsreis naar de trilling van je hart."
+  },
+  'stoeien-do': {
+    title: 'Mindful Stoeien', facilitator: 'Léon van der Sande', photo: 'LEON VAN DER SANDE ZOMER 26.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Bomencirkel', category: 'dance',
+    bio: 'Léon van der Sande is een Movement beoefenaar in alle aspecten van het woord. Hij zoekt de beweging op in het fysieke, emotionele en energetische vlak. Zijn lievelingsgereedschap is stoeien, gestoeld op zijn ruime kennis en ervaring in diverse Martial Arts en Mindfulness-tradities.',
+    workshop: 'Wat gebeurt er als we een stoeipartij niet benaderen als een gevecht om te winnen, maar als een speelveld om te onderzoeken en ontdekken? In deze workshop maak je op een speelse, hands-on én afgestemde manier kennis met stoeiposities uit judo, worstelen en Braziliaans Jiu Jitsu. We brengen onze aandacht steeds terug naar beweging en ademhaling, zodat we aanwezig blijven en het speelveld veilig houden.'
+  },
+  'shame': {
+    title: 'Shame Off You!', facilitator: 'Ruth Vandekerkhove', photo: 'RUTH VANDEKERKHOVE.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Oostschuur', category: 'transform',
+    bio: 'Ruth Vandekerkhove begeleidt vanuit haar praktijk Veer & Vlam mensen naar meer verbinding, met zichzelf, met anderen en wat ons omringt. In haar werk brengt ze zachtheid en vuur samen. Met haar achtergrond in tantra, intimiteitswerk, lichaamswerk en creatieve therapie creëert ze een veilige bedding.',
+    workshop: 'Schaamte maakt klein. Fluistert je toe dat je beter onder een steen kruipt en voorgoed verdwijnt. In de workshop Shame Off You! word je uitgenodigd om schaamte niet langer te verstoppen, maar ze stap voor stap te ontmoeten en te verzachten. We werken ervaringsgericht, met eenvoudige oefeningen zowel in het lichaam, in stilte als in contact. Soms rauw, soms licht, vaak verrassend herkenbaar. En wie weet – ook een beetje bevrijdend.'
+  },
+  'returntojoy': {
+    title: 'Return to Joy', facilitator: 'Karen Vermeersch', photo: 'KAREN VERMEERSH 26.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Karen Vermeersch is yoga teacher, mentor en facilitator met een diepe verankering in de tradities van de Himalaya. Ze beoefent yoga sinds haar achtste en bracht vijf jaar door in India. Haar werk draait niet om perfectie, maar om ervaring.',
+    workshop: 'Dit is geen workshop om het "goed" te doen. Dit is een uitnodiging om los te laten, te bewegen en jezelf opnieuw te ont-moeten. Via ademwerk, kriya, beweging, speelse oefeningen en partnerwerk openen we de deur naar meer vrijheid en expressie. Een plek waar niets moet en alles mag bewegen. Licht en speels, maar met diepgang. Waar je het kind in jezelf weer kan voelen.'
+  },
+  'intimezelf': {
+    title: 'Voel je Zomerse Intieme Zelf', facilitator: 'Helena vanden Bergh', photo: 'HELENA ZOMER.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Houtschuur', category: 'tantra',
+    bio: 'Als seksuologisch lichaamstherapeute en somatic teacher werkt Helena met individuen, koppels en groepen rond intimiteit, verbinding en seksualiteit. Haar aanpak is zacht én krachtig, speels én verdiepend – een mix van educatie, heling en liefde.',
+    workshop: 'Een workshop om op een speelse en diepgaande manier contact te maken met je innerlijke intieme zelf. Via lichaamsgerichte oefeningen, adem, beweging, creatieve expressie en bewuste aanraking nodig je je lichaam uit om te openen en te ontspannen. Je maakt ruimte om los te laten wat niet meer bij je past, zodat levensenergie weer vrij kan stromen. Je verkennt de kunst van energetische intimiteit en verbinding.'
+  },
+  'talisman': {
+    title: 'Creëer je eigen talisman', facilitator: 'Karlijn van den Elshout', photo: 'karlijn zomer 26.png',
+    time: 'Donderdag 15:00 – 17:30', location: 'Cirkeltent', category: 'creative',
+    bio: 'Karlijn van den Elshout is een creatieve duizendpoot. Vanuit haar berg in Spanje leeft ze haar droom van verbinden, onderzoeken en creëren. Ze luistert naar wat de natuur haar vertelt en laat zich leiden door deze taal.',
+    workshop: 'In deze creatieve workshop nodigt Karlijn je uit om te vertragen en contact te maken met je intuïtie, in samenwerking met de natuur. We gaan naar buiten, de natuur in. Tussen alles wat groeit en leeft, verzamel je materialen die je aandacht trekken. Vanuit deze intuïtieve stroom ga je creëren. Zo ontstaat er onder je handen een persoonlijke talisman, gevormd zonder plan, maar puur vanuit het moment.'
+  },
+  'summercelebration': {
+    title: 'Summer Celebration', facilitator: 'Chris & co', photo: 'CHRIS SUMMER CELEBRATION.png',
+    time: 'Donderdag 20:00 – 22:30', location: 'Ceremonietent', category: 'special',
+    bio: 'Chris Van der Weide staat centraal in deze avondviering samen met een aantal co-facilitatoren van het festival.',
+    workshop: 'De zindering. De warmte. De lange dagen licht. De zomer brengt adem, zuchten, zweet, beweging. Ze brengt ontmoeting, laat nog buiten en tezamen rond het vuur. De zomer verbroedert, ze danst, ze sjanst, ze zingt, ze heeft lief. Ze leeft. In deze viering eren we de zomer in al haar kleuren, we vieren de volheid van het leven, van buiten en binnen. Vier je mee?'
+  },
+  'consciousmovement': {
+    title: 'Conscious Movement', facilitator: 'Senne Dekker', photo: 'SENNE ZOMER 26.png',
+    time: 'Vrijdag 7:30 – 8:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Senne is bodywork- en massagetherapeut, movement facilitator en ritualist. In haar werk opent Senne een bedding waarin je in contact mag komen met jouw binnenwereld, met wat er in jou leeft en om daar op jouw eigen tempo expressie aan te geven.',
+    workshop: 'Tijdens deze ochtendsessie komen we samen in beweging. Ieder in eigen ritme, tempo en vorm. Vanuit de verstilling van de nacht, naar zachte activatie – om de energie te openen en te laten stromen.'
+  },
+  'himalayayoga-vr': {
+    title: 'Himalayan Yoga', facilitator: 'Karen Vermeersch', photo: 'KAREN VERMEERSH 26.png',
+    time: 'Vrijdag 7:30 – 8:30', location: 'Houtschuur', category: 'dance',
+    bio: 'Karen Vermeersch is yoga teacher, mentor en facilitator met een diepe verankering in de tradities van de Himalaya. Ze beoefent yoga sinds haar achtste en bracht vijf jaar door in India.',
+    workshop: "Karen neemt je mee in een krachtige en tegelijk heldere practice die lichaam en geest activeert en in balans brengt. De sessie combineert asana's, breathwork en kriya's in een dynamische opbouw. Met bewuste ademhaling en intense maar toegankelijke technieken word je uitgedaagd om voorbij de ruis van je hoofd te gaan."
+  },
+  'ecstatic-vr': {
+    title: 'Ecstatic Dance', facilitator: 'Indi Raeva', photo: 'INDI RAEVA ZOMER 26.png',
+    time: 'Vrijdag 10:00 – 12:30', location: 'Ceremonietent', category: 'dance',
+    bio: 'Na meerdere jaren ecstatic dance-evenementen in Rotterdam te hebben georganiseerd, verscheen Indi Raeva twee jaar geleden op de Nederlandse ecstatic dance-scene en verspreidde haar naam zich razendsnel. Met een diepe passie voor zelfontdekking door middel van beweging biedt ze een eindeloze variatie aan smaken, ritmes en ervaringen.',
+    workshop: 'Door te dansen ontstaat er ruimte om jezelf te observeren in al deze verschillende staten van zijn. Ecstatic dance is een uitnodiging om te voelen, los te laten en van binnenuit te bewegen. Je kunt een dans verwachten die varieert van langzame, diepe en dromerige klanken tot een volledige ecstatic explosie – zodat je kunt ademen, voelen, lachen, spelen en keihard dansen!'
+  },
+  'zweethut': {
+    title: 'Zweethutceremonie', facilitator: 'Rik Verschueren', photo: 'rik verschueren.png',
+    time: 'Vrijdag 10:00 – 18:00', location: 'Bomencirkel', category: 'transform',
+    bio: 'Rik Verschueren wordt vaak omschreven als een echte natuurmens. Met Buitenkans creëert hij al since 2005 veilige ruimtes en trajecten voor heling, groei en transformatie. Hij werkt met systemische opstellingen, outdoorcoaching, lichaamswerk, cirkelwerk en rituelen.',
+    workshop: 'Wie tijdens Inbodiment echt de diepte wil induiken in een veilige en intieme setting, kan deelnemen aan een volledige dag zweethutceremonie. Deze eeuwenoude ceremonie, geïnspireerd op tradities van natuurvolkeren, nodigt je uit om naar binnen te keren en een andere staat van zijn te ervaren. In de intense maar gedragen omgeving vertraagt alles vanzelf. Je keert naar binnen, wordt stil, zweet, voelt, laat los, zingt, bidt en komt vaak met een gevoel van hergeboorte weer naar buiten.'
+  },
+  'ademreis-vr': {
+    title: 'Ademreis doorheen je lijf', facilitator: 'Johannes Siemann', photo: 'JOHANNES ZOMER 26.png',
+    time: 'Vrijdag 15:00 – 17:30', location: 'Ceremonietent', category: 'transform',
+    bio: 'Johannes Siemann heeft een diepe liefde voor het lichaam en de adem. Als lichaamsgerichte traumatherapeut en muzikant creëert hij een veilige bedding waarin mensen op ontdekkingsreis kunnen gaan. Onder de noemer Inner Rhythms organiseert Johannes dansevents, ademreizen en ceremonies.',
+    workshop: 'Tijdens deze ademreis neemt Johannes je mee op een innerlijke verkenning van je lichaam en de verschillende lagen die daarin leven. Via verbonden ademhaling word je uitgenodigd om dieper te luisteren naar de signalen van je lichaam en jezelf met zachtheid te ontmoeten. De sessie beweegt als een rustige golf tussen activatie en integratie, waardoor je zenuwstelsel de tijd en ruimte krijgt om te voelen, te uiten en los te laten.'
+  },
+  'ontvlam': {
+    title: 'Ontvlam – Authentiek ontmoeten', facilitator: 'Veerle Vanhooren', photo: 'VEERLE VANHOOREN.png',
+    time: 'Vrijdag 15:00 – 17:30', location: 'Oostschuur', category: 'relax',
+    bio: 'Veerle Vanhooren is coach met een therapeutische en lichaamsgerichte insteek en al vele jaren begeleider van groepen. Vanuit haar praktijk Innerstroom creëert ze ruimtes waarin mensen kunnen vertragen, voelen en opnieuw verbinding maken met zichzelf en anderen.',
+    workshop: 'Wat als daten niet draait om jezelf verkopen, maar om jezelf ontmoeten? Tijdens Ontvlam stap je uit patronen van verwachtingen en oppervlakkige gesprekken. In een speelse, veilige en zorgvuldig begeleide setting ontmoet je andere mensen via verrassende oefeningen rond aanwezigheid, verbinding, authenticiteit en lichaamsbewustzijn. Of er romantische vonken ontstaan, nieuwe vriendschappen of simpelweg een waardevolle ontmoeting: Ontvlam nodigt je uit om nieuwsgierig te zijn naar wat zich wil ontvouwen.'
+  },
+  'zangcirkel': {
+    title: 'Zangcirkel', facilitator: 'Sefrijn & Eline', photo: 'ELINE EN SEFRIJN ZOMER 26.png',
+    time: 'Vrijdag 15:00 – 17:30', location: 'Tuinzaal', category: 'relax',
+    bio: 'Sefrijn en Eline ontmoetten elkaar via de muziek. Eline is antroposofisch muziektherapeut en gespecialiseerd in klankschalen. Sefrijn is klassiek geschoold pianist, multi-instrumentalist en Ecstatic Dance DJ. Samen begeleidden ze al honderden mantra- en zangcirkels.',
+    workshop: 'In de zangcirkel zingen we samen in meditatie. Klanken die het hart openen, de geest tot rust brengen en ons verbinden met onszelf en met elkaar. We zingen heilige liederen uit uiteenlopende tradities: Boeddhisme, Hindoeïsme, Soefisme, natuurreligies uit Zuid-Amerika en Afrika. Je hebt geen ervaring met zingen of muziek nodig. Elke stem is welkom zoals ze is.'
+  },
+  'awaken': {
+    title: 'Awaken & Widen Your Potential', facilitator: 'Valérie Paquet', photo: 'VALERIE PAQUET ZOMER.png',
+    time: 'Vrijdag 15:00 – 17:30', location: 'Houtschuur', category: 'tantra',
+    bio: 'Valerie Rosalia is geworteld in een traditionele Kaula Tantra-lijn, die werkt met het activeren van je energiestroom en het richten ervan om je hart te penetreren en je bewustzijn te verruimen. Ze creëert ruimtes voor Cacao Ceremonies, Lomi Lomi massage, De-armouring, Deep listening sessions en Tantra workshops.',
+    workshop: 'In deze workshop betreden we samen het veld van Tantra, als een zachte uitnodiging om thuis te komen en de ongetemde kracht van ons lichaam, ons hart en ons bewustzijn te ontwaken. Via onze zintuigen stemmen we af op de subtiele levensenergie die door ons lichaam stroomt. Hoe meer we ons kunnen overgeven aan het hier en nu, hoe vrijer wij worden en hoe meer we het leven gaan vieren.'
+  },
+  'kunst': {
+    title: 'Ontdek jezelf met Kunst', facilitator: 'Fleur Cecile Haak', photo: 'FLEUR CECILE.png',
+    time: 'Vrijdag 15:00 – 17:30', location: 'Cirkeltent', category: 'creative',
+    bio: 'Fleur Cecile Haak is kunstenares en begeleidt anderen op het pad van authenticiteit. In haar werk gebruikt ze kunst als middel tot bewustwording en expressie. Oorspronkelijk opgeleid als psycholoog, miste ze de levende ervaring: spontaniteit, echtheid en vrijheid.',
+    workshop: 'In deze workshop gaan we vrijuit, intuïtief creëren, ontdekken en verwonderen. Via tekenen, schrijven, en creatieve expressie geef je uiting aan wat er in jou leeft – juist dat waar soms geen woorden voor zijn. Je brengt je innerlijke wereld tot leven: je dromen, verlangens en wat jou vreugde geeft. Niet om iets moois te maken, maar om jezelf te ontmoeten. Creatieve expressie als speels pad van zelfverkenning.'
+  },
+  'mysticalgrooves': {
+    title: 'Mystical Grooves – Live Concert', facilitator: 'Stroohm', photo: 'stroohm.png',
+    time: 'Vrijdag 20:00 – ca. 22:30', location: 'Ceremonietent', category: 'relax',
+    bio: 'STROOHM ontstond vanuit een gedeelde fascinatie voor muziek als poort naar verbinding, transformatie en verstilling. Met een rijk palet aan akoestische instrumenten, stemmen, percussie en elektronica creëren ze een volledige, levende sonische wereld. Doorheen de jaren speelden ze op uiteenlopende conscious gatherings, ecstatic dances en festivals.',
+    workshop: 'Voor Inbodiment brengen ze een primeur: een nieuwe, zachtere live-set waarin de focus verschuift van uiterlijke beweging naar innerlijke beleving. Een uitnodiging tot vertraging en integratie, waarbij de muziek een bedding vormt voor verstilling, introspectie en herinnering. Een reis die je opnieuw laat verbinden met de oeroude kracht van klank, ritme en stilte.'
+  },
+  'knuffelcafe': {
+    title: 'Knuffelcafé', facilitator: 'Toon Nelissen', photo: 'TOON NELISSEN.png',
+    time: 'Vrijdag 22:30 – 00:00', location: 'Tuinzaal', category: 'relax',
+    bio: 'Toon Nelissen is een ontdekkingsreiziger van de aanwezigheid, ergens in het speelse grensgebied tussen gegronde rust en een ondeugende glimlach. Hij is een facilitator die liever de ruimte laat spreken dan de methodiek, gedreven door een diepe liefde voor het pure, ongefilterde mens-zijn.',
+    workshop: "Welkom in een bedding van zachtheid en pure aanwezigheid. Het Knuffelcafé is een open space waar de klok even stopt met tikken en menselijk contact de enige taal is. Hier mag je de drukte van het festival achter je laten en zakken in een veld van diepe verbinding. Een uitnodiging om de eenvoud en de helende werking van nabijheid opnieuw te ontdekken. Niets moet, alles mag ontstaan vanuit een authentiek 'ja'."
+  },
+  'himalayayoga-za': {
+    title: 'Himalayan Yoga', facilitator: 'Karen Vermeersch', photo: 'KAREN VERMEERSH 26.png',
+    time: 'Zaterdag 7:30 – 8:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Karen Vermeersch is yoga teacher, mentor en facilitator met een diepe verankering in de tradities van de Himalaya.',
+    workshop: "Een krachtige en heldere ochtendpractice die lichaam en geest activeert en in balans brengt. Met asana's, breathwork en kriya's in een dynamische opbouw die je uitnodigt om spanning los te laten en dieper in je lichaam te zakken."
+  },
+  'cacao': {
+    title: 'Cacao Ceremonie – De kracht van intentie', facilitator: 'Senne Dekker', photo: 'SENNE ZOMER 26.png',
+    time: 'Zaterdag 7:30 – 8:30', location: 'Houtschuur', category: 'transform',
+    bio: 'Senne is bodywork- en massagetherapeut, movement facilitator en ritualist. In haar werk opent Senne een bedding waarin je in contact mag komen met jouw binnenwereld.',
+    workshop: 'Deze ochtend ervaren we de kracht van intentie. We verbinden met onze binnenwereld, ons hart en het plantmedicijn cacao, om van hieruit de dag bewust en aanwezig te starten.'
+  },
+  'tantricbreath': {
+    title: 'Tantric Breath – Orgastisch ademen tot extase', facilitator: 'Stijn Smeets', photo: 'STIJN SMEETS ZOMER 26.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Ceremonietent', category: 'tantra',
+    bio: 'Stijn heeft zijn leven volledig gewijd aan doorbreken van de illusies van de geest, zodat het mogelijk wordt lief te hebben zonder voorwaarden. Vanuit zijn lineages (Gnostisch Christendom, Tantrisch Shaivisme, Indo-Tibetaans Boeddhisme) deelt hij zijn manier van mens-zijn.',
+    workshop: 'Adem is leven. Het voedt het bloed, het vlees, en de passie in ons lijf. In deze sessie verkennen we de kracht van de volle, vrije adem als weg naar extase. Orgastische energie is levensenergie in haar meest pure vorm: een golf van genot die door het hele lichaam beweegt wanneer alle spanningen oplossen en de adem danst met ons innerlijke universum. Voluit ademen is voluit leven.'
+  },
+  'riteofpassage': {
+    title: 'Rite of Passage', facilitator: 'Senne Dekker', photo: 'SENNE ZOMER 26.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Bomencirkel', category: 'transform',
+    bio: 'Senne is bodywork- en massagetherapeut, movement facilitator en ritualist. Naast haar workshops is zij aanwezig op het healingveld voor 1:1 verdieping.',
+    workshop: 'Zaterdag: de dag voor vertrek. Wat heeft deze week Inbodiment jou gebracht? Wat is er geraakt, ontmoet? Wat heb je opgedaan, wat mag je vieren én wat laat je achter? Door deze overgang bewust te markeren, zetten we intenties kracht bij.'
+  },
+  'massage': {
+    title: 'Massage Workshop', facilitator: 'Sebastian', photo: 'SEBASTIAN ACRO.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Oostschuur', category: 'relax',
+    bio: 'Sebastian is een gepassioneerde lichaamswerker met een diepe liefde voor beweging. Als gediplomeerd Tuina-therapeut combineert hij acupressuur en diepweefselmassage met de vijf elementen uit de Traditionele Chinese Geneeskunde.',
+    workshop: "Kom tot rust en laat je volledig zakken en gedragen worden. In deze workshop werken we met een intuïtieve combinatie van Thaise massage, Tuina en Wùo Taï. Door verschillende gebaren, stretches en drukpunttechnieken creëren we een vloeiende sessie die spanning loslaat, meridianen in balans brengt en je lichaam weer in haar natuurlijke flow laat komen."
+  },
+  'trancedrumming': {
+    title: 'Trance Drumming – A Journey', facilitator: 'Ike & Oyo', photo: 'IKEYOYO SUMMER 26.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Ike & oyo, creator & weaver of hopes and dreams. De plek waar de wereld en het werk van Inge Kerfs samenkomen. Soundjourneys & helende atmosferen. Visuele werelden & sjamanistische draden.',
+    workshop: 'Voor er woorden waren, was er de drum. Rauw. Repetitief. Onophoudelijk. De klank die het lichaam herinnert wat het hoofd vergat. In deze sjamanistische ceremonie neemt Oyo je mee op een trance journey – begeleid door live drumming, in gesprek met de spirits. Je mag bewegen, dansen, je overgeven aan de grond. Je mag trillen of stil zijn. Er is geen juiste manier. Alleen de reis zelf.'
+  },
+  'heling': {
+    title: 'Heling in een schoot', facilitator: 'Nobby Thys', photo: 'nobby thys2.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Houtschuur', category: 'relax',
+    bio: 'Nobby Thys is geschoold in systemisch werk, lichaamswerk en diverse massagevormen. Hij is reeds 20 jaar actief in mannenwerk en actief betrokken bij het mannenfestival en ManKind Project.',
+    workshop: 'De workshop bestaat uit twee onderdelen: contact maken met je eigen lichaam tijdens voorbereidende oefeningen, en daarna ruim de tijd om te rusten in een schoot. Dit rusten kan in ruime zin zijn – het gaat erom dat jij je op je gemak voelt. Echt zakken in je lichaam vergt in de eerste plaats verbinding met jezelf. Je stapt in een ervaringsoefening waarbij we werken in tweetallen.'
+  },
+  'indigo': {
+    title: 'Indigo Natural Dye', facilitator: 'Eva Witteveen', photo: 'EVA.png',
+    time: 'Zaterdag 10:00 – 12:30', location: 'Cirkeltent', category: 'creative',
+    bio: 'Eva is ontwerpster en maker achter Studio YUN, een kledingmerk dat vertrekt vanuit natuurlijke materialen en bewuste creatie. In haar workshops nodigt ze mensen uit om zelf te experimenteren, te vertragen en opnieuw contact te maken met het creatieve proces.',
+    workshop: 'In deze workshop duik je in de wereld van natuurlijk verven met indigo, een eeuwenoude kleurstof die bekendstaat om haar diepe blauwe tinten. Samen maken we kennis met het proces achter een natuurlijk indigoverfbad en experimenteren we met verschillende shibori- en resist dye-technieken. Door stoffen te plooien, binden, klemmen en vouwen ontstaan verrassende en organische prints. Iedereen gaat naar huis met zelfgeverfde unieke stukken textiel!'
+  },
+  'acroyoga': {
+    title: 'Acro Yoga', facilitator: 'Sebastian', photo: 'SEBASTIAN ACRO.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Ceremonietent', category: 'dance',
+    bio: 'Sebastian is een gepassioneerde lichaamswerker met een diepe liefde voor beweging. Hij geeft les in Acroyoga bij Acroyoga Basing Bas en creëert een veilige, speelse ruimte waarin mensen opnieuw verbinding maken met hun lichaam en met elkaar.',
+    workshop: 'In deze workshop nemen we je mee op een reis terug naar je innerlijke kind. Met veel plezier verkennen we samen de kunst van vliegen, dragen en gedragen worden. We beginnen met eenvoudige partneroefeningen en basis poses. Van daaruit bouwen we stap voor stap naar mooie flows toe. Centraal staat embodiment: volledig voelen in je lichaam, aanwezig zijn, vertrouwen geven én ontvangen. Geen voorkennis nodig!'
+  },
+  'taiko': {
+    title: 'Taiko Drumming', facilitator: 'Steven Cools', photo: 'steven cools zomer 26.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Bomencirkel', category: 'dance',
+    bio: 'Steven is van jongsaf al gefascineerd geweest door ritme en percussie. Sinds 2018 geeft hij onder de naam InnerDrum wekelijkse lessen en is hij doorheen Vlaanderen te vinden voor allerhande workshops. Hij bouwt zelf drums en combineert taiko met diepgaande ervaringen.',
+    workshop: '"Je met heel je lijf in ritme smijten…" Voel dikke stokken in je handen, zie en hoor grote drums voor en rond je, en ervaar een stuwende energie als we samen ritmes en bewegingen via ons lijf door de drums de wereld in sturen. Fysiek, ritmiek, coördinatie, groepsgevoel en vooral plezier komen samen. Er zal gelachen worden, en gezweet!'
+  },
+  'soundjourney': {
+    title: 'Sound Journey', facilitator: 'Jessy & Seba', photo: 'JESSIE DRIESSENS.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Oostschuur', category: 'relax',
+    bio: "Jessy Driessens is de bezielster van JesDansTheater en klank-alchemist. Seba Thomé is een veelzijdig muzikant die de diepe klanken van de contrabas combineert met elektronica en loops. Samen openen zij een energetisch veld van klank en herstel.",
+    workshop: "Stap in een bad van trilling tijdens deze Sound Journey. Samen openen zij een energetisch veld waarin de stem van Jessy samensmelt met Seba's magisch avontuurlijke klanken van contrabas, elektronica en loops. In deze workshop hoef je enkel te liggen en te ontvangen. De klanken werken diep in en openen de poort naar innerlijke stilte en zelf-herstel. Een rituele reis van vertraging en pure klankmagie."
+  },
+  'onderstroom': {
+    title: 'Onderstroom van je patronen', facilitator: 'Yana Gommers', photo: 'YANA.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Tuinzaal', category: 'transform',
+    bio: "Yana Gommers begeleidt mensen in haar praktijk in Antwerpen rond thema's als relaties, angst, stress en zelfbeeld. In haar sessies werkt ze via familieopstellingen en innerlijk kindwerk, steeds afgestemd op wat zich in het moment aandient.",
+    workshop: 'Je draagt meer mee dan je denkt en dat kleurt hoe je kiest, voelt en liefhebt. In deze workshop maak je op een toegankelijke, ervaringsgerichte manier kennis met familieopstellingen, IFS en innerlijk kindwerk. Je krijgt niet alleen inzicht in wat er speelt, maar maakt ook contact met de lagen in jezelf die gezien en gehoord willen worden. Een plek waar zachtheid en helderheid samenkomen.'
+  },
+  'vrij': {
+    title: 'VRIJ – Vrij in mij', facilitator: 'Chris & Olaf', photo: 'CHRIS EN OLAF.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Houtschuur', category: 'tantra',
+    bio: 'Chris Van der Weide en Olaf Henselmans begeleiden samen workshops en retreats rond tantra en seksualiteit.',
+    workshop: 'VRIJ IN MIJ | In deze workshop onderzoeken we wat het betekent om een seksueel wezen te zijn. (Spoiler alert: Dat zijn we ALLEMAAL.) En vooral onderzoeken we wat seksualiteit voor jou betekent en hoe je jouw unieke seksualiteit je de ruimte geeft om voluit te stromen.'
+  },
+  'kruiden': {
+    title: 'Wanneer kruiden je roepen', facilitator: 'Ilse Wolf', photo: 'ILSE WOLF ZOMER 26.png',
+    time: 'Zaterdag 15:00 – 17:30', location: 'Cirkeltent', category: 'creative',
+    bio: 'Ilse Wolf is fotografe én kruidengeneeskundige. Voor haar zijn kruiden levende krachten die samenwerken met het lichaam. In haar werk laat ze zich inspireren door tissue state herbalism en energetische kruidengeneeskunde.',
+    workshop: 'Soms is er een kruid dat je aandacht trekt. In deze workshop nodigt Ilse Wolf je uit om kruiden niet alleen te leren kennen, maar ze werkelijk te ontmoeten. Door verschillende kruiden te proeven, ruiken en bewust te ervaren ontdek je hoe planten met het lichaam samenwerken. Zo ontvouwt zich een diepere laag: een subtiele dialoog tussen plant en lichaam. Een uitnodiging om te vertragen, te luisteren en te ontdekken wanneer een kruid je roept.'
+  },
+  'ecstatic-za': {
+    title: 'Ecstatic Dance', facilitator: 'DJ Sefrijn', photo: 'dj sefrijn zomer 26.png',
+    time: 'Zaterdag 20:00 – 22:30', location: 'Ceremonietent', category: 'dance',
+    bio: 'DJ Sefrijn is een meester in het bouwen van muzikale verhalen. Klassiek geschoold pianist met een diepe liefde voor muziek, creëert hij unieke muzikale werelden door tribale percussie, organische melodieën en elektronische soundscapes te combineren.',
+    workshop: 'Op zaterdagavond wordt de ceremonietent een magische dansvloer vol beweging, expressie en volledige overgave. Dit is niet zomaar een Ecstatic Dance – dit is een diepe reis door muziek, ritme en energie. Zijn sets zijn geen willekeurige reeks nummers, maar een zorgvuldig opgebouwde golf van energie die je meeneemt door verschillende lagen van jezelf. Dit is geen vooraf ingestelde playlist, maar een live gecreëerde beleving.'
+  },
+  'vinyasa-zo': {
+    title: 'Vinyasa Morning Flow', facilitator: 'Ietje van der Schot', photo: 'IETJE ZOMER 26.png',
+    time: 'Zondag 7:30 – 8:30', location: 'Tuinzaal', category: 'dance',
+    bio: 'Ietje van der Schot is werkzaam als psychomotorisch therapeut. Ze werkt dagelijks met cliënten en brengt haar therapeutische kennis mee in haar yogalessen.',
+    workshop: "Een dynamische Vinyasa yoga practice waar beweging en ademhaling met elkaar verbonden zijn. De houdingen vloeien in een 'flow' in elkaar over. Vinyasa helpt bij het opbouwen van kracht, flexibiliteit en focus. Een frisse start van de laatste dag!"
+  },
+  'breath-zo': {
+    title: 'Breath', facilitator: 'Veerle Vanhooren', photo: 'VEERLE VANHOOREN.png',
+    time: 'Zondag 7:30 – 8:30', location: 'Houtschuur', category: 'transform',
+    bio: 'Veerle Vanhooren is coach met een therapeutische en lichaamsgerichte insteek en al vele jaren begeleider van groepen.',
+    workshop: 'Een begeleide adempraktijk als zachte start van de laatste dag. Via bewuste ademhaling maak je opnieuw verbinding met jezelf en bereidt je je voor op de afsluitende dag van Inbodiment.'
+  },
+  'opening': {
+    title: 'Opening INBODIMENT//', facilitator: '', photo: null,
+    time: 'Woensdag 16:30', location: 'Ceremonietent', category: 'special',
+    bio: '', workshop: 'De officiële opening van INBODIMENT// Summer Celebration 2026. Welkom aan allen die zijn samengekomen op de Heerlijckyt van Elsmeren voor vier dagen van beweging, verbinding, transformatie en feest.'
+  },
+  'afsluiting': {
+    title: 'Afsluiting INBODIMENT//', facilitator: '', photo: null,
+    time: 'Zondag 14:00 – 15:30', location: 'Ceremonietent', category: 'special',
+    bio: '', workshop: 'De officiële afsluiting van INBODIMENT// Summer Celebration 2026. We sluiten samen af wat er deze vier dagen is geweest: de ontmoetingen, de bewegingen, de transformaties, de verbindingen. Tot de volgende keer.'
+  },
+};
+
+/* ── LIT Component ─────────────────────────────────────────── */
+class InbodimentProgramma extends LitElement {
+
+  static properties = {
+    _day:    { state: true },
+    _drawer: { state: true },
+  };
+
+  static styles = css`
+    :host {
+      display: block;
+      --bg: #0e0b08;
+      --card-bg: rgba(255,255,255,0.06);
+      --card-hover: rgba(255,255,255,0.10);
+      --orange: #e8882e;
+      --orange-light: #f0a050;
+      --text: #f0e8dc;
+      --text-muted: #a89880;
+      --dance: #4a90b8;
+      --transform: #e07830;
+      --relax: #c8a878;
+      --tantra: #c05868;
+      --creative: #68a878;
+      --special: #9878c8;
+      --border: rgba(255,255,255,0.08);
+      font-family: 'Georgia', serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(180deg, rgba(232,136,46,0.12) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      font-weight: normal;
+      text-transform: uppercase;
+    }
+    header p {
+      margin-top: 0.5rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: center;
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Day tabs */
+    nav {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14,11,8,0.96);
+      backdrop-filter: blur(10px);
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav button {
+      flex: 1;
+      min-width: 100px;
+      padding: 1rem 1.25rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: inherit;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    nav button:hover { color: var(--text); }
+    nav button.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+    /* Day panels */
+    .day-panel { display: none; padding: 2rem 1rem 4rem; max-width: 1400px; margin: 0 auto; }
+    .day-panel.active { display: block; }
+
+    /* Time blocks */
+    .time-block { margin-bottom: 2.5rem; }
+    .time-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(232,136,46,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .time-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(232,136,46,0.2);
+    }
+
+    /* Cards */
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.1rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+      border-left: 3px solid;
+    }
+    .card:hover { background: var(--card-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .card.dance    { border-left-color: var(--dance); }
+    .card.transform{ border-left-color: var(--transform); }
+    .card.relax    { border-left-color: var(--relax); }
+    .card.tantra   { border-left-color: var(--tantra); }
+    .card.creative { border-left-color: var(--creative); }
+    .card.special  { border-left-color: var(--special); }
+    .card.meal     { border-left-color: var(--border); cursor: default; opacity: 0.6; }
+    .card.meal:hover { transform: none; box-shadow: none; background: var(--card-bg); }
+    .card-time { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+    .card-title { font-size: 0.95rem; font-weight: normal; line-height: 1.4; margin-bottom: 0.35rem; color: var(--text); }
+    .card-facilitator { font-size: 0.78rem; color: var(--orange-light); margin-bottom: 0.5rem; font-style: italic; }
+    .card-location { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .card-more { position: absolute; bottom: 0.7rem; right: 0.9rem; font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.06em; }
+
+    /* ── Drawer ── */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(520px, 100vw);
+      height: 100vh;
+      background: #1a1410;
+      border-left: 1px solid var(--border);
+      z-index: 1000;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.1) transparent;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-close {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: flex-end;
+      padding: 1rem 1rem 0;
+      background: #1a1410;
+      z-index: 10;
+    }
+    .drawer-close button {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: var(--text);
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .drawer-close button:hover { background: rgba(255,255,255,0.2); }
+
+    .drawer-header {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1rem 1.5rem 1.25rem;
+      align-items: flex-start;
+    }
+    .drawer-photo {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .drawer-photo-placeholder {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(232,136,46,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .drawer-meta { flex: 1; }
+    .drawer-category { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .drawer-meta h2 { font-size: 1.25rem; font-weight: normal; color: var(--text); line-height: 1.3; margin-bottom: 0.3rem; }
+    .drawer-meta .facilitator-name { color: var(--orange-light); font-style: italic; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .drawer-meta .time-loc { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .drawer-body { padding: 0 1.5rem 2rem; }
+    .section-title {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--orange); margin: 1.25rem 0 0.5rem;
+    }
+    .drawer-body p { font-size: 0.9rem; line-height: 1.75; color: rgba(240,232,220,0.85); }
+    .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+    @media (max-width: 600px) {
+      .drawer-header { flex-direction: column; align-items: center; text-align: center; }
+      .sessions-grid { grid-template-columns: 1fr; }
+      nav button { padding: 0.9rem 0.75rem; font-size: 0.75rem; min-width: 80px; }
+    }
+  `;
+
+  constructor() {
+    super();
+    this._day    = 'wo';
+    this._drawer = null;
+  }
+
+  _showDay(day) { this._day = day; }
+  _open(id)     { this._drawer = DATA[id] || null; }
+  _close()      { this._drawer = null; }
+
+  _card(id, cat, time, title, facilitator, location, hasBio = true) {
+    return html`
+      <div class="card ${cat}" @click=${() => this._open(id)}>
+        <div class="card-time">${time}</div>
+        <div class="card-title">${title}</div>
+        ${facilitator ? html`<div class="card-facilitator">${facilitator}</div>` : nothing}
+        <div class="card-location">${location}</div>
+        ${hasBio ? html`<div class="card-more">meer info →</div>` : nothing}
+      </div>`;
+  }
+
+  _meal(time, label) {
+    return html`
+      <div class="sessions-grid">
+        <div class="card meal">
+          <div class="card-time">${time}</div>
+          <div class="card-title">${label}</div>
+        </div>
+      </div>`;
+  }
+
+  _renderDrawer() {
+    const d = this._drawer;
+    const open = !!d;
+    if (!d) return html`
+      <div class="backdrop"></div>
+      <div class="drawer" role="dialog" aria-hidden="true"></div>`;
+
+    const catColor = CAT_COLOR[d.category] || 'var(--orange)';
+    const catLabel = CAT_LABEL[d.category] || '';
+    const photo = d.photo
+      ? html`<img class="drawer-photo" src="${d.photo}" alt="${d.facilitator}"
+               @error=${e => { e.target.outerHTML = `<div class="drawer-photo-placeholder">${d.facilitator.charAt(0)}</div>`; }}>`
+      : d.facilitator
+        ? html`<div class="drawer-photo-placeholder">${d.facilitator.charAt(0)}</div>`
+        : html`<div class="drawer-photo-placeholder">✦</div>`;
+
+    return html`
+      <div class="backdrop open" @click=${this._close}></div>
+      <div class="drawer open" role="dialog" aria-modal="true">
+        <div class="drawer-close">
+          <button @click=${this._close} aria-label="Sluiten">✕</button>
+        </div>
+        <div class="drawer-header">
+          ${photo}
+          <div class="drawer-meta">
+            <div class="drawer-category" style="color:${catColor}">${catLabel}</div>
+            <h2>${d.title}</h2>
+            ${d.facilitator ? html`<div class="facilitator-name">${d.facilitator}</div>` : nothing}
+            <div class="time-loc">${[d.time, d.location].filter(Boolean).join(' · ')}</div>
+          </div>
+        </div>
+        <div class="drawer-body">
+          ${d.bio ? html`
+            <div class="section-title">Over de facilitator</div>
+            <p>${d.bio}</p>
+            <div class="divider"></div>` : nothing}
+          <div class="section-title">${d.title}</div>
+          <p>${d.workshop}</p>
+        </div>
+      </div>`;
+  }
+
+  render() {
+    const day = this._day;
+    return html`
+      <header>
+        <h1>INBODIMENT// Summer Celebration!</h1>
+        <p>18 – 21 juni 2026 &nbsp;·&nbsp; Heerlijckyt van Elsmeren</p>
+      </header>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--dance)"></div> Actief / Beweging / Dans</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--transform)"></div> Transformerend / Innerlijk werk</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--relax)"></div> Ontspannen / Verbinden</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--tantra)"></div> Tantra</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--creative)"></div> Creatief</div>
+      </div>
+
+      <nav>
+        ${['wo','do','vr','za','zo'].map((d, i) => html`
+          <button class=${day === d ? 'active' : ''} @click=${() => this._showDay(d)}>
+            ${'Woensdag Donderdag Vrijdag Zaterdag Zondag'.split(' ')[i]}
+          </button>`)}
+      </nav>
+
+      <!-- WOENSDAG -->
+      <div class="day-panel ${day === 'wo' ? 'active' : ''}">
+        <div class="time-block">
+          <div class="time-label">16:30</div>
+          <div class="sessions-grid">
+            ${this._card('opening','special','16:30','Opening INBODIMENT//','','Ceremonietent',false)}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">18:30 – 19:30 &nbsp; Diner</div>
+          ${this._meal('18:30 – 19:30','Diner')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">20:00 – 22:30 &nbsp; Avond</div>
+          <div class="sessions-grid">
+            ${this._card('pulse','dance','20:00 – 22:30','PULSE Movement – Shapeshifting: Coming Home',"Caroline S'Jegers",'Ceremonietent')}
+          </div>
+        </div>
+      </div>
+
+      <!-- DONDERDAG -->
+      <div class="day-panel ${day === 'do' ? 'active' : ''}">
+        <div class="time-block">
+          <div class="time-label">7:30 – 8:30 &nbsp; Ochtendpraktijk</div>
+          <div class="sessions-grid">
+            ${this._card('vinyasa-do','dance','7:30 – 8:30','Vinyasa Yoga Flow','Ietje van der Schot','Tuinzaal')}
+            ${this._card('dans-beweging','dance','7:30 – 8:30','Dans- en bewegingsreis','Hanne Van Bosstraeten','Houtschuur')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">8:30 – 9:30 &nbsp; Ontbijt</div>
+          ${this._meal('8:30 – 9:30','Ontbijt')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">10:00 – 12:30 &nbsp; Workshop blok 1</div>
+          <div class="sessions-grid">
+            ${this._card('intouch','dance','10:00 – 12:30','In Touch Dance','Maya','Ceremonietent',false)}
+            ${this._card('crazywisdom','transform','10:00 – 12:30','"Crazy Wisdom" Meditatie','Stijn Smeets','Bomencirkel')}
+            ${this._card('ademreis-do','transform','10:00 – 12:30','Ademreis','Binnenkort bekend','Oostschuur',false)}
+            ${this._card('authentic','relax','10:00 – 12:30','Authentic & Embodied Relating','Sam Schallenbergh','Tuinzaal')}
+            ${this._card('echt','tantra','10:00 – 12:30','ECHT','Chris & Olaf','Houtschuur')}
+            ${this._card('innerstroom','transform','10:00 – 12:30','Innerstroom van jouw verlangen','Veerle Vanhooren','Cirkeltent')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">13:00 – 14:00 &nbsp; Lunch</div>
+          ${this._meal('13:00 – 14:00','Lunch')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">14:00 – 15:00 &nbsp; Open Podium</div>
+          <div class="sessions-grid">
+            ${this._card('openpodium','special','14:00 – 15:00','Open Podium','Inge Stok','Space / Bar')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">15:00 – 17:30 &nbsp; Workshop blok 2</div>
+          <div class="sessions-grid">
+            ${this._card('bevrijd-stem','dance','15:00 – 17:30','De Bevrijde Stem','Jessy & Seba','Ceremonietent')}
+            ${this._card('stoeien-do','dance','15:00 – 17:30','Mindful Stoeien','Léon van der Sande','Bomencirkel')}
+            ${this._card('shame','transform','15:00 – 17:30','Shame Off You!','Ruth Vandekerkhove','Oostschuur')}
+            ${this._card('returntojoy','dance','15:00 – 17:30','Return to Joy','Karen Vermeersch','Tuinzaal')}
+            ${this._card('intimezelf','tantra','15:00 – 17:30','Voel je Zomerse Intieme Zelf','Helena vanden Bergh','Houtschuur')}
+            ${this._card('talisman','creative','15:00 – 17:30','Creëer je eigen talisman','Karlijn van den Elshout','Cirkeltent')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">18:00 – 19:00 &nbsp; Diner</div>
+          ${this._meal('18:00 – 19:00','Diner')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">20:00 – 22:30 &nbsp; Avond</div>
+          <div class="sessions-grid">
+            ${this._card('summercelebration','special','20:00 – 22:30','Summer Celebration','Chris & co','Ceremonietent')}
+          </div>
+        </div>
+      </div>
+
+      <!-- VRIJDAG -->
+      <div class="day-panel ${day === 'vr' ? 'active' : ''}">
+        <div class="time-block">
+          <div class="time-label">7:30 – 8:30 &nbsp; Ochtendpraktijk</div>
+          <div class="sessions-grid">
+            ${this._card('consciousmovement','dance','7:30 – 8:30','Conscious Movement','Senne Dekker','Tuinzaal')}
+            ${this._card('himalayayoga-vr','dance','7:30 – 8:30','Himalayan Yoga','Karen Vermeersch','Houtschuur')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">8:30 – 9:30 &nbsp; Ontbijt</div>
+          ${this._meal('8:30 – 9:30','Ontbijt')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">10:00 – 12:30 &nbsp; Workshop blok 1</div>
+          <div class="sessions-grid">
+            ${this._card('ecstatic-vr','dance','10:00 – 12:30','Ecstatic Dance','Indi Raeva','Ceremonietent')}
+            ${this._card('zweethut','transform','10:00 – 18:00','Zweethutceremonie','Rik Verschueren','Bomencirkel')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">13:00 – 14:00 &nbsp; Lunch</div>
+          ${this._meal('13:00 – 14:00','Lunch')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">14:00 – 15:00 &nbsp; Open Podium</div>
+          <div class="sessions-grid">
+            ${this._card('openpodium','special','14:00 – 15:00','Open Podium','Inge Stok','Space / Bar')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">15:00 – 17:30 &nbsp; Workshop blok 2</div>
+          <div class="sessions-grid">
+            ${this._card('ademreis-vr','transform','15:00 – 17:30','Ademreis doorheen je lijf','Johannes Siemann','Ceremonietent')}
+            ${this._card('ontvlam','relax','15:00 – 17:30','Ontvlam – Authentiek ontmoeten','Veerle Vanhooren','Oostschuur')}
+            ${this._card('zangcirkel','relax','15:00 – 17:30','Zangcirkel','Sefrijn & Eline','Tuinzaal')}
+            ${this._card('awaken','tantra','15:00 – 17:30','Awaken & Widen Your Potential','Valérie Paquet','Houtschuur')}
+            ${this._card('kunst','creative','15:00 – 17:30','Ontdek jezelf met Kunst','Fleur Cecile Haak','Cirkeltent')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">18:00 – 19:00 &nbsp; Diner</div>
+          ${this._meal('18:00 – 19:00','Diner')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">20:00 – 00:00 &nbsp; Avond</div>
+          <div class="sessions-grid">
+            ${this._card('mysticalgrooves','relax','20:00 – ca. 22:30','Mystical Grooves – Live Concert','Stroohm','Ceremonietent')}
+            ${this._card('knuffelcafe','relax','22:30 – 00:00','Knuffelcafé','Toon Nelissen','Tuinzaal')}
+          </div>
+        </div>
+      </div>
+
+      <!-- ZATERDAG -->
+      <div class="day-panel ${day === 'za' ? 'active' : ''}">
+        <div class="time-block">
+          <div class="time-label">7:30 – 8:30 &nbsp; Ochtendpraktijk</div>
+          <div class="sessions-grid">
+            ${this._card('himalayayoga-za','dance','7:30 – 8:30','Himalayan Yoga','Karen Vermeersch','Tuinzaal')}
+            ${this._card('cacao','transform','7:30 – 8:30','Cacao Ceremonie – De kracht van intentie','Senne Dekker','Houtschuur')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">8:30 – 9:30 &nbsp; Ontbijt</div>
+          ${this._meal('8:30 – 9:30','Ontbijt')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">10:00 – 12:30 &nbsp; Workshop blok 1</div>
+          <div class="sessions-grid">
+            ${this._card('tantricbreath','tantra','10:00 – 12:30','Tantric Breath – Orgastisch ademen tot extase','Stijn Smeets','Ceremonietent')}
+            ${this._card('riteofpassage','transform','10:00 – 12:30','Rite of Passage','Senne Dekker','Bomencirkel')}
+            ${this._card('massage','relax','10:00 – 12:30','Massage Workshop','Sebastian','Oostschuur')}
+            ${this._card('trancedrumming','dance','10:00 – 12:30','Trance Drumming – A Journey','Ike & Oyo','Tuinzaal')}
+            ${this._card('heling','relax','10:00 – 12:30','Heling in een schoot','Nobby Thys','Houtschuur')}
+            ${this._card('indigo','creative','10:00 – 12:30','Indigo Natural Dye','Eva Witteveen','Cirkeltent')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">13:00 – 14:00 &nbsp; Lunch</div>
+          ${this._meal('13:00 – 14:00','Lunch')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">14:00 – 15:00 &nbsp; Open Podium</div>
+          <div class="sessions-grid">
+            ${this._card('openpodium','special','14:00 – 15:00','Open Podium','Inge Stok','Space / Bar')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">15:00 – 17:30 &nbsp; Workshop blok 2</div>
+          <div class="sessions-grid">
+            ${this._card('acroyoga','dance','15:00 – 17:30','Acro Yoga','Sebastian','Ceremonietent')}
+            ${this._card('taiko','dance','15:00 – 17:30','Taiko Drumming','Steven Cools','Bomencirkel')}
+            ${this._card('soundjourney','relax','15:00 – 17:30','Sound Journey','Jessy & Seba','Oostschuur')}
+            ${this._card('onderstroom','transform','15:00 – 17:30','Onderstroom van je patronen','Yana Gommers','Tuinzaal')}
+            ${this._card('vrij','tantra','15:00 – 17:30','VRIJ – Vrij in mij','Chris & Olaf','Houtschuur')}
+            ${this._card('kruiden','creative','15:00 – 17:30','Wanneer kruiden je roepen','Ilse Wolf','Cirkeltent')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">18:00 – 19:00 &nbsp; Diner</div>
+          ${this._meal('18:00 – 19:00','Diner')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">20:00 – 22:30 &nbsp; Avond</div>
+          <div class="sessions-grid">
+            ${this._card('ecstatic-za','dance','20:00 – 22:30','Ecstatic Dance','DJ Sefrijn','Ceremonietent')}
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONDAG -->
+      <div class="day-panel ${day === 'zo' ? 'active' : ''}">
+        <div class="time-block">
+          <div class="time-label">7:30 – 8:30 &nbsp; Ochtendpraktijk</div>
+          <div class="sessions-grid">
+            ${this._card('vinyasa-zo','dance','7:30 – 8:30','Vinyasa Morning Flow','Ietje van der Schot','Tuinzaal')}
+            ${this._card('breath-zo','transform','7:30 – 8:30','Breath','Veerle Vanhooren','Houtschuur')}
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">8:30 – 9:30 &nbsp; Ontbijt</div>
+          ${this._meal('8:30 – 9:30','Ontbijt')}
+        </div>
+        <div class="time-block">
+          <div class="time-label">10:00 – 12:30 &nbsp; Laatste workshop</div>
+          <div class="sessions-grid">
+            <div class="card special">
+              <div class="card-time">10:00 – 12:30</div>
+              <div class="card-title">Laatste workshop</div>
+              <div class="card-location">Ceremonietent</div>
+            </div>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="time-label">14:00 – 15:30 &nbsp; Afsluiting</div>
+          <div class="sessions-grid">
+            ${this._card('afsluiting','special','14:00 – 15:30','Afsluiting INBODIMENT//','','Ceremonietent',false)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer -->
+      ${this._renderDrawer()}
+    `;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    window.addEventListener('keydown', this._onKey = (e) => {
+      if (e.key === 'Escape') this._close();
+    });
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    window.removeEventListener('keydown', this._onKey);
+  }
+}
+
+customElements.define('inbodiment-programma', InbodimentProgramma);
+</script>
+
+</body>
+</html>
